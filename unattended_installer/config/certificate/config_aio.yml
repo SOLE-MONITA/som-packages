@@ -1,0 +1,10 @@
+nodes:
+  indexer:
+    - name: som-indexer
+      ip: 127.0.0.1
+  server:
+    - name: som-server
+      ip: 127.0.0.1
+  dashboard:
+    - name: som-dashboard
+      ip: 127.0.0.1

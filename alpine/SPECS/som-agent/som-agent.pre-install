@@ -1,0 +1,18 @@
+#!/bin/sh
+
+# add something which happens before install
+
+directory_base="DIRECTORY_BASE"
+
+# Create the som group if it doesn't exists
+if command -v getent > /dev/null 2>&1 && ! getent group som > /dev/null 2>&1; then
+  addgroup -S som
+elif ! id -g som > /dev/null 2>&1; then
+  addgroup -S som
+fi
+# Create the som user if it doesn't exists
+if ! id -u som > /dev/null 2>&1; then
+  adduser -S -G som -h ${directory_base} -s /sbin/nologin som
+fi
+
+exit 0

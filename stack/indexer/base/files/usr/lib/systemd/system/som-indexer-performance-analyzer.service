@@ -1,0 +1,16 @@
+[Unit]
+Description=Som-indexer Performance Analyzer
+PartOf=som-indexer.service
+After=som-indexer.service
+
+[Service]
+ExecStart=/usr/share/som-indexer/bin/opensearch-performance-analyzer/performance-analyzer-agent-cli
+Restart=on-failure
+User=som-indexer
+Group=som-indexer
+Environment=OPENSEARCH_HOME=/usr/share/som-indexer
+Environment=OPENSEARCH_PATH_CONF=/etc/som-indexer/
+WorkingDirectory=/usr/share/som-indexer
+
+[Install]
+WantedBy=som-indexer.service

@@ -1,0 +1,21 @@
+#!/bin/sh
+
+# add something which happens after deinstall
+
+directory_base="DIRECTORY_BASE"
+
+# Remove the som user if it exists
+if id -u som > /dev/null 2>&1; then
+  deluser som > /dev/null 2>&1
+fi
+# Remove the som group if it exists
+if command -v getent > /dev/null 2>&1 && getent group som > /dev/null 2>&1; then
+  delgroup som > /dev/null 2>&1
+elif id -g som > /dev/null 2>&1; then
+  delgroup som > /dev/null 2>&1
+fi
+
+# Remove lingering folders and files
+rm -rf ${directory_base}
+
+exit 0

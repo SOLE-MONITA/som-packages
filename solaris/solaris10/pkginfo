@@ -1,0 +1,12 @@
+NAME=Som - Som unifies historically separate functions into a single agent and platform architecture. Providing protection for public clouds, private clouds, and on-premise data centers.
+PKG="som-agent"
+VERSION="5.0.0"
+ARCH="i386"
+CLASSES="none"
+CATEGORY="system"
+VENDOR="Som, Inc <info@som.com>"
+PSTAMP="12Dec2024"
+EMAIL="info@som.com"
+ISTATES="S s 1 2 3"
+RSTATES="S s 1 2 3"
+BASEDIR="/var/ossec/"
